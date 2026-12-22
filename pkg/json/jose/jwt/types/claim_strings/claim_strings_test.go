@@ -162,6 +162,12 @@ func TestSingleAsString(t *testing.T) {
 			expected: `{"aud":"aud1","iss":"iss1"}`,
 		},
 		{
+			name:     "option keeps an empty audience as an array",
+			marshal:  func(v any) ([]byte, error) { return json.Marshal(v, SingleAsString()) },
+			input:    claims{Audience: ClaimStrings{}, Issuer: "iss1"},
+			expected: `{"aud":[],"iss":"iss1"}`,
+		},
+		{
 			name:     "option keeps multiple audiences as array",
 			marshal:  func(v any) ([]byte, error) { return json.Marshal(v, SingleAsString()) },
 			input:    multiple,

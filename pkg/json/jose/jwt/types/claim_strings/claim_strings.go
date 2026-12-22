@@ -65,12 +65,12 @@ func SingleAsString() json.Options {
 }
 
 // marshalSingleClaimStringAsString emits a single-element value as a bare string
-// and returns SkipFunc for every other length so the default array marshaling
+// and skips every other length so the default array marshaling
 // runs. Functions supplied via WithMarshalers take precedence over the type's
 // own MarshalJSON, so this applies wherever ClaimStrings appears in the value.
 func marshalSingleClaimStringAsString(encoder *jsontext.Encoder, claimStrings ClaimStrings) error {
 	if len(claimStrings) != 1 {
-		return json.SkipFunc
+		return errSkipMarshaler
 	}
 	return json.MarshalEncode(encoder, claimStrings[0])
 }
